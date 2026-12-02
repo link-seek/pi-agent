@@ -39,11 +39,23 @@ def call(method, path, body=None):
         return error.code, json.loads(error.read().decode() or "{}")
 
 
+if "--delete" in sys.argv:
+    status, body = call("GET", f"/accounts/{ACCOUNT}/access/apps?per_page=100")
+    if status != 200:
+        sys.exit(f"list apps failed: {status} {json.dumps(body)[:500]}")
+    for candidate in body.get("result") or []:
+        if candidate.get("domain") == DOMAIN:
+            status, deleted = call(
+                "DELETE", f"/accounts/{ACCOUNT}/access/apps/{candidate['id']}"
+            )
+            print("delete app:", candidate["id"], status, json.dumps(deleted)[:300])
+    print("DONE")
+    sys.exit(0)
+
 status, body = call("GET", f"/accounts/{ACCOUNT}/access/organizations")
 print("organizations:", status, json.dumps(body)[:500])
 if status != 200:
     sys.exit("Access API unavailable for this token; cannot configure Access")
-
 status, body = call("GET", f"/accounts/{ACCOUNT}/access/apps?per_page=100")
 if status != 200:
     sys.exit(f"list apps failed: {status} {json.dumps(body)[:500]}")

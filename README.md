@@ -10,11 +10,11 @@ example. Pi and the Agents SDK are MIT licensed; see `licenses/`.
 
 - Worker: `pi-agent`
 - Entry: `https://pi.linkseek.net.cn` (Cloudflare Access protected)
-- Model: `@cf/zai-org/glm-4.7-flash` through the Workers AI
-  binding — free plan, no provider key
-- Fallback: set `MODEL=opencode-go` in `wrangler.jsonc` vars to use
-  `opencode-go/muse-spark-1.3-contributor` (needs `OPENCODE_API_KEY` with
-  quota; the org key hit its monthly limit on 2026-12-02)
+- Model: `opencode-go/beam-free` (Beam Free, unlimited) through the org
+  `OPENCODE_API_KEY` — still free, no Workers AI neurons used
+- Fallbacks: `hy4-flash-free`, `iceman-contributor-free`, `hungerg-free`
+  (all free Go models); or set `MODEL` to a `@cf/...` id for Workers AI
+  if you want to bypass OpenCode entirely
 - Runtime: Workers Free limits are enough for personal use
 
 ## What is in here

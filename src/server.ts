@@ -12,7 +12,7 @@ import { createAI } from "agents/models/pi-ai";
 import { WebSockets } from "agents/websockets";
 import { PiSessionSockets } from "./sockets";
 
-const MODEL_ID = "muse-spark-1.3-contributor";
+const MODEL_ID = "beam-free";
 
 // Module-scope collection just to build the static model reference for
 // PiHarness defaults. Request-time auth comes from the factory collection's
