@@ -46,10 +46,31 @@ available to all `link-seek` repos):
 - `CF_PARENT_TOKEN` — Cloudflare API token with Workers Scripts edit
 - `OPENCODE_API_KEY` — model provider key, pushed as a Worker secret
 
+> Keep this repository **public**, or add repo-level copies of both secrets.
+> GitHub Free does not expose organization secrets to private repositories,
+> which makes the deploy fail with an empty `CLOUDFLARE_API_TOKEN`.
+
 The workflow pins `agents@0.34.1` and `@earendil-works/*@~1.6.1`. Pi Durable
 is experimental; each `agents` minor supports one Pi minor, and rolling back
 across a Pi minor can make existing transcripts unreadable. Change both
 together, never one alone.
+
+## Access
+
+`https://pi.linkseek.net.cn` is gated by Cloudflare Access:
+
+- App: `Pi Agent` (`8ef4bb02-b81a-491e-ac5f-2469f069ad1c`)
+- Team domain: `delicate-dawn-3f9e.cloudflareaccess.com`
+- Allowed emails (one-time PIN): `122306789@qq.com`, `xieyucheng@outlook.com`
+
+Re-run the idempotent setup if the app or policy is lost:
+
+```sh
+gh workflow run setup-access.yml --repo link-seek/pi-agent
+```
+
+`scripts/smoke-ws.mjs` talks to the Worker directly, so it only works while
+Access is not enforcing (or through an Access bypass/service token).
 
 ## Rollback
 
