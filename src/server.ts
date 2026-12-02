@@ -23,7 +23,7 @@ const DEFAULT_MODEL = opencodeModels.getModel("opencode-go", MODEL_ID);
 
 // The free-plan default: no provider key, no per-token bill. Switch to
 // `MODEL=opencode-go` in wrangler vars once the OpenCode key has quota.
-const WORKERS_AI_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast";
+const WORKERS_AI_MODEL = "@cf/zai-org/glm-4.7-flash";
 
 const PREAMBLE =
   "You are Pi, a concise personal assistant running durably on Cloudflare. " +

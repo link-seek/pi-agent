@@ -10,7 +10,7 @@ example. Pi and the Agents SDK are MIT licensed; see `licenses/`.
 
 - Worker: `pi-agent`
 - Entry: `https://pi.linkseek.net.cn` (Cloudflare Access protected)
-- Model: `@cf/meta/llama-3.1-8b-instruct-fp8-fast` through the Workers AI
+- Model: `@cf/zai-org/glm-4.7-flash` through the Workers AI
   binding — free plan, no provider key
 - Fallback: set `MODEL=opencode-go` in `wrangler.jsonc` vars to use
   `opencode-go/muse-spark-1.3-contributor` (needs `OPENCODE_API_KEY` with
