@@ -42,7 +42,12 @@ jobs:
       - name: sync model key
         env:
           OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
-        run: printf '%s' "$OPENCODE_API_KEY" | pnpm exec wrangler secret put OPENCODE_API_KEY
+        run: |
+          if [ -n "$OPENCODE_API_KEY" ]; then
+            printf '%s' "$OPENCODE_API_KEY" | pnpm exec wrangler secret put OPENCODE_API_KEY
+          else
+            echo "OPENCODE_API_KEY not available; keeping the existing Worker secret"
+          fi
 
       - name: deploy with secret
         run: pnpm exec wrangler deploy
