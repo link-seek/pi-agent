@@ -10,12 +10,15 @@ example. Pi and the Agents SDK are MIT licensed; see `licenses/`.
 
 - Worker: `pi-agent`
 - Entry: `https://pi.linkseek.net.cn` (Cloudflare Access protected)
-- Model: `opencode-go/hy4-flash-free` (Hy4 Flash Free, unlimited, ZDR)
-  through the org `OPENCODE_API_KEY` — still free, no Workers AI neurons used
-- Fallbacks: `iceman-contributor-free`, `hungerg-free`, `beam-free`
-  (`beam-free` now returns 410 ModelDeprecated → use `beam-contributor`, which
-  is newer than the Pi 1.6 catalog), or set `MODEL` to a `@cf/...` id for
-  Workers AI
+- Model: `opencode-go/beam-contributor` (Beam Contributor, the current
+  Beam Free id; unlimited) through the org `OPENCODE_API_KEY` — still free,
+  no Workers AI neurons used
+- Pi 1.6.1's catalog only knows the old `beam-free` id, so `src/server.ts`
+  registers `beam-contributor` by cloning the `beam-free` metadata.
+- Other models this key can see: `iceman-contributor-free` (free, trains on
+  data), `hy4-flash`, `muse-spark-1.3-contributor` (monthly quota), and
+  `deepseek-v4.1-flash` (paid allowance). Or set `MODEL` to a `@cf/...` id
+  for Workers AI.
 - Runtime: Workers Free limits are enough for personal use
 
 ## What is in here
