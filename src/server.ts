@@ -21,6 +21,10 @@ const opencodeModels = createModels();
 opencodeModels.setProvider(opencodeGoProvider());
 const DEFAULT_MODEL = opencodeModels.getModel("opencode-go", MODEL_ID);
 
+// The free-plan default: no provider key, no per-token bill. Switch to
+// `MODEL=opencode-go` in wrangler vars once the OpenCode key has quota.
+const WORKERS_AI_MODEL = "@cf/meta/llama-3.1-8b-instruct-fp8-fast";
+
 const PREAMBLE =
   "You are Pi, a concise personal assistant running durably on Cloudflare. " +
   "Answer directly, use tools when they help, and say plainly when something " +
@@ -142,7 +146,13 @@ export class PiAgent extends DurableObject<Env> {
         context
       );
     },
-    defaults: { model: DEFAULT_MODEL, thinkingLevel: "low" }
+    defaults: {
+      model:
+        this.env.MODEL === "opencode-go"
+          ? DEFAULT_MODEL
+          : this.ai(this.env.MODEL ?? WORKERS_AI_MODEL),
+      thinkingLevel: "low"
+    }
   });
 
   // App glue, not the harness: how this app puts sessions on a socket.
