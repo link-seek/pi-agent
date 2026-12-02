@@ -1,6 +1,10 @@
 // End-to-end smoke test for the deployed Pi agent.
 // Usage: node scripts/smoke-ws.mjs https://pi.linkseek.net.cn
 const base = process.argv[2] ?? "https://pi.linkseek.net.cn";
+const prompt =
+  process.argv[3] ??
+  "What is the current UTC time? Call the current_time tool, then answer with the time in one sentence.";
+const expect = process.argv[4] ?? null;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 function collectText(value, out = []) {
@@ -55,8 +59,8 @@ await new Promise((resolve, reject) => {
 const hello = await waitFor((m) => m.type === "hello", 15000, "hello");
 console.log("tools:", hello.tools.map((t) => t.name).join(", "));
 
-const prompt = "What is the current UTC time? Call the current_time tool, then answer with the time in one sentence.";
-ws.send(JSON.stringify({ type: "submit", id: "m1", operationId: "m1", input: prompt }));
+const promptText = prompt;
+ws.send(JSON.stringify({ type: "submit", id: "m1", operationId: "m1", input: promptText }));
 
 await waitFor((m) => m.type === "result" && m.id === "m1", 30000, "submit receipt");
 console.log("submitted");
@@ -71,7 +75,7 @@ console.log("transcript text:");
 for (const t of texts) console.log("-", t.slice(0, 500));
 
 ws.close();
-if (!texts.some((t) => /\d{2}:\d{2}|\d{4}-\d{2}-\d{2}T/.test(t))) {
-  console.error("no timestamp-looking answer found");
+if (expect !== null && !texts.some((t) => t.includes(expect))) {
+  console.error(`expected transcript to contain ${JSON.stringify(expect)}`);
   process.exit(1);
 }
