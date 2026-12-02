@@ -12,13 +12,31 @@ import { createAI } from "agents/models/pi-ai";
 import { WebSockets } from "agents/websockets";
 import { PiSessionSockets } from "./sockets";
 
-const MODEL_ID = "hy4-flash-free";
+const MODEL_ID = "beam-contributor";
 
 // Module-scope collection just to build the static model reference for
 // PiHarness defaults. Request-time auth comes from the factory collection's
 // credential store (wired to the worker secret OPENCODE_API_KEY).
+// `beam-contributor` is the current Beam Free id, but pi-ai 1.6.1 only
+// knows its predecessor `beam-free`. Register the model under the new id by
+// cloning the old entry's metadata.
+function opencodeGoWithBeamContributor() {
+  const provider = opencodeGoProvider();
+  const base = provider.getModels().find((model) => model.id === "beam-free");
+  if (base === undefined) return provider;
+  const model = { ...base, id: "beam-contributor", name: "Beam Contributor" };
+  const models = [...provider.getModels(), model];
+  return {
+    ...provider,
+    getModels: () => models,
+    ...(provider.getAllModels === undefined
+      ? {}
+      : { getAllModels: () => [...provider.getAllModels!(), model] })
+  };
+}
+
 const opencodeModels = createModels();
-opencodeModels.setProvider(opencodeGoProvider());
+opencodeModels.setProvider(opencodeGoWithBeamContributor());
 const DEFAULT_MODEL = opencodeModels.getModel("opencode-go", MODEL_ID);
 
 // The free-plan default: no provider key, no per-token bill. Switch to
@@ -128,7 +146,7 @@ export class PiAgent extends DurableObject<Env> {
         tools: [currentTime, fetchUrl]
       });
       const models = createModels({ credentials: this.credentials });
-      models.setProvider(opencodeGoProvider());
+      models.setProvider(opencodeGoWithBeamContributor());
       models.setProvider(this.ai.provider);
       return Harness.open(
         storage,
