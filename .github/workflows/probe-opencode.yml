@@ -1,0 +1,32 @@
+name: probe-opencode
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+    steps:
+      - name: list models available to this Go key
+        run: |
+          test -n "$OPENCODE_API_KEY" || { echo "OPENCODE_API_KEY missing"; exit 1; }
+          curl -sS --max-time 30 -H "Authorization: Bearer $OPENCODE_API_KEY" \
+            https://opencode.ai/inference/go/v1/models -o /tmp/models.json
+          python3 - <<'PY'
+          import json
+          j = json.load(open("/tmp/models.json"))
+          data = j.get("data") or j.get("models") or j
+          if isinstance(data, dict):
+              data = list(data.values())
+          for m in data:
+              if isinstance(m, dict):
+                  print(m.get("id") or m.get("model") or m.get("name"))
+              else:
+                  print(m)
+          PY
