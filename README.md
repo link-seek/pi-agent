@@ -1,5 +1,12 @@
 # Pi Agent
 
+> **状态：休眠（2026-12 起）。** OpenCode Go 订阅已于 2026-12-18 到期，本仓代码里的
+> `opencode-go/beam-contributor`（`src/server.ts`）和 `opencode-go/muse-spark-1.3-contributor`
+> （`src/client.tsx`）已不可用。恢复部署前必须先迁到统一 chat 轨：
+> `deepseek-v4.1-flash-eco` @ `https://amr-link.open-design.ai/v1`（key `OPENDESIGN_KEY`），
+> 或把 `MODEL` 指到 Workers AI 的 `@cf/...` 模型。未迁移前不要 dispatch `deploy` / `probe-opencode`。
+
+
 A small personal agent built on Cloudflare's **PiHarness**. It runs the
 [Pi](https://pi.dev/) agent loop inside a Durable Object, stores the transcript
 and inbox in the object's SQLite database, and keeps working across evictions,
